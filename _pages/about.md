@@ -21,10 +21,6 @@ description: ChunKit Chan is a Ph.D. candidate at HKUST working on Large Languag
     <figcaption>ChunKit Chan <span>HKUST · Computer Science & Engineering</span></figcaption>
   </figure>
 </section>
-<aside class="opportunity" aria-label="Career availability">
-  <div><span class="status-dot" aria-hidden="true"></span><strong>Open to Full-Time Opportunities</strong><p>AI Research & Applied Science</p></div>
-  <a href="mailto:{{ site.email }}?subject=Full-time%20opportunity">Let’s Talk <span aria-hidden="true">↗</span></a>
-</aside>
 <section class="section" aria-labelledby="research-title">
   <div class="section-heading"><div><h2 id="research-title">Research Interests</h2></div></div>
   <p class="section-intro">I work toward language models and agents that understand people and make better decisions. My research connects Theory of Mind and Mental World Models with Post-Training and agent behavior.</p>
