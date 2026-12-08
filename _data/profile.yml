@@ -12,6 +12,8 @@ research:
       - title: "MuSeToM"
         url: "/publications/#chan2026musetom"
         note: "Under Review"
+      - title: "NegotiationToM"
+        url: "https://aclanthology.org/2024.findings-emnlp.244/"
   - title: "Post-Training for Decision-Making"
     description: "I investigate how mental-state understanding can improve decisions through Post-Training. My work combines belief–desire–intention supervision and reinforcement fine-tuning to predict customer behavior in e-commerce."
     papers:
@@ -21,11 +23,11 @@ research:
   - title: "Agents"
     description: "I study how agents infer others’ intentions and use that understanding to make decisions. My work examines Theory of Mind in negotiation and cooperative games, alongside my interest in mental-state-guided planning and tool use."
     papers:
+      - title: "NegotiationToM"
+        url: "https://aclanthology.org/2024.findings-emnlp.244/"
       - title: "Guandan"
         url: "https://doi.org/10.48550/arXiv.2408.02559"
         note: "Co-First Author"
-      - title: "NegotiationToM"
-        url: "https://aclanthology.org/2024.findings-emnlp.244/"
 experience:
   - organization: NVIDIA
     role: Scientist Intern

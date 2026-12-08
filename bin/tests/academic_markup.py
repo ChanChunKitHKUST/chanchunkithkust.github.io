@@ -68,8 +68,9 @@ assert 'LLM-Hanabi' not in home and 'Second-Author Work' in home
 assert 'mental world models' not in home and 'Mental World Models' in cv
 assert 'class="topic-number"' not in home and 'class="topic-examples"' not in home
 assert '<p class="eyebrow">Research</p>' not in home
-assert 'class="opportunity"' in home, 'Keep the unmarked job-availability banner'
-print('PASS: annotated removals, mental world models, Agents, capitalization, representative papers, and retained job banner')
+assert 'class="opportunity"' not in home, 'Career-availability banner must remain removed'
+assert 'Open to Full-Time Opportunities' not in home
+print('PASS: annotated removals, mental world models, Agents, capitalization, representative papers, and removed job banner')
 
 publications = (root / 'publications/index.html').read_text()
 assert '<p>Large Language Models, Post-Training, and Theory of Mind.</p>' in publications
@@ -92,3 +93,16 @@ print('PASS: agent-card substitution, fellowship ordering, service award placeme
 for key in ('chan2023discourse', 'li2025backdoor', 'li-etal-2024-privlm', 'chan-privacy'):
     assert f'id="{key}"' not in publications
 print('PASS: all four requested publication removals')
+
+# Check every generated public text artifact, including feeds and search data.
+for path in root.rglob('*'):
+    if path.suffix.lower() not in ('.html', '.xml', '.json', '.bib', '.txt'):
+        continue
+    text = path.read_text()
+    for removed in ('PrivLM-Bench', 'Privacy in Large Language Models', 'Backdoor Removal for Generative Large Language Models'):
+        assert removed.lower() not in text.lower(), f'Removed paper in public output: {path}'
+cards = re.findall(r'<article class="research-topic">(.*?)</article>', home, re.S)
+assert len(cards) == 3
+assert 'NegotiationToM' in cards[0]
+assert cards[2].index('NegotiationToM') < cards[2].index('Guandan')
+print('PASS: banner removed, NegotiationToM card placement/order, and privacy papers absent from public output')

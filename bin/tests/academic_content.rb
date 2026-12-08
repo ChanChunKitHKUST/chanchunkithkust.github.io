@@ -46,7 +46,7 @@ raise 'Mental world models missing' unless profile['research'].any?{|r|r['title'
 agents = profile['research'].find{|r|r['title']=='Agents'}
 raise 'Missing Agents research direction' unless agents
 raise 'Incorrect agent paper' if agents['papers'].any?{|p|p['title']=='From Mind to Action'}
-raise 'Missing relevant agent studies' unless agents['papers'].map{|p|p['title']}==['Guandan','NegotiationToM']
+raise 'Missing relevant agent studies' unless agents['papers'].map{|p|p['title']}==['NegotiationToM','Guandan']
 post_training=profile['research'].find{|r|r['title'].start_with?('Post-Training')}
 raise 'Post-training paper lost' unless post_training['papers'].any?{|p|p['title']=='From Mind to Action'}
 raise 'Wrong internship timeline' unless profile['experience'].map{|j|j['dates']}==['Aug 2025 — Present','Feb 2025 — Aug 2025','Mar 2022 — Jan 2025']
@@ -58,4 +58,10 @@ puts 'PASS: 27 deduplicated records, publication statuses, source attribution, 2
 raise 'Fellowship not first' unless profile['honors'].first['name']=='Hong Kong PhD Fellowship'
 raise 'ACL award should be second honor' unless profile['honors'][1]['name']=='ACL Outstanding Reviewers Award'
 raise 'Obsolete service awards data' if profile.key?('service_awards')
-raise 'NegotiationToM not moved out of ToM card' if profile['research'].first['papers'].any?{|p|p['title']=='NegotiationToM'}
+raise 'NegotiationToM missing from ToM card' unless profile['research'].first['papers'].any?{|p|p['title']=='NegotiationToM'}
+
+entries.each do |entry|
+  text = LaTeX.decode([entry.title, entry[:abstract], entry[:keywords]].join(' '))
+  raise "Privacy paper returned: #{entry.key}" if text.match?(/\bprivacy\b|PrivLM|membership inference|model inversion|machine unlearning/i)
+end
+puts 'PASS: NegotiationToM in both research cards, Agents order, and no privacy research papers.'
